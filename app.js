@@ -150,10 +150,17 @@
     });
   });
 
-  // Draggable XP titlebars
+  // Draggable XP titlebars + Double-click to Maximize (authentic WinXP!)
   let dragWin = null;
   let dragOX = 0, dragOY = 0;
   document.querySelectorAll("[data-drag]").forEach((bar) => {
+    bar.addEventListener("dblclick", (e) => {
+      if (e.target.closest("button")) return;
+      const w = document.getElementById(bar.dataset.drag);
+      if (!w || w.dataset.win === "winamp" || w.dataset.win === "mine" || w.dataset.win === "limewire") return;
+      SFX.playClick();
+      w.classList.toggle("maximized");
+    });
     bar.addEventListener("mousedown", (e) => {
       if (e.target.closest("button")) return;
       const w = document.getElementById(bar.dataset.drag);
@@ -225,6 +232,24 @@
     showToast(on ? "2005 Beige PC Fan + Midnight Hum: ON" : "PC Fan ambient: OFF");
   });
 
+  // CRT OSD Menu Easter Egg
+  const crtOsd = document.getElementById("crtOsd");
+  let osdTimer = null;
+  function triggerOsd() {
+    SFX.playClick();
+    crtOsd.classList.remove("hidden");
+    if (osdTimer) clearTimeout(osdTimer);
+    osdTimer = setTimeout(() => crtOsd.classList.add("hidden"), 2600);
+  }
+  document.getElementById("btnOsd")?.addEventListener("click", triggerOsd);
+
+  // XP Tray Balloon dismiss
+  const xpBalloon = document.getElementById("xpBalloon");
+  document.getElementById("xpBalloonClose")?.addEventListener("click", () => {
+    SFX.playClick();
+    xpBalloon?.classList.add("hidden");
+  });
+
   function triggerDegauss() {
     SFX.playDegauss();
     xpScreen.classList.remove("degauss");
@@ -265,6 +290,70 @@
   const ytList = document.getElementById("ytList");
   const ytQueueCount = document.getElementById("ytQueueCount");
   const ytRatingTxt = document.getElementById("ytRatingTxt");
+  const ytEmbedInput = document.getElementById("ytEmbedInput");
+  const ytExtraComments = document.getElementById("ytExtraComments");
+  const ytCommentForm = document.getElementById("ytCommentForm");
+  const ytCommentInput = document.getElementById("ytCommentInput");
+
+  const CLASSIC_COMMENTS = [
+    { u: "xX_DarkAngel94_Xx", ago: "19 years ago", t: "WHO IS WATCHING THIS IN 2006??? RATE 5 STARS IF U AGREE!!" },
+    { u: "Halo2Sniper_05", ago: "19 years ago", t: "my mom yelled at me cuz i laughed too loud at 1am on the family computer lol" },
+    { u: "SkaterBoi2005", ago: "18 years ago", t: "way better than anything on MTV right now fr xD" },
+    { u: "LinkinParkFan92", ago: "18 years ago", t: "waiting 10 mins for this to buffer on 56k dialup was 100% worth it" },
+  ];
+  const userCommentsByVid = {};
+
+  function renderExtraComments(v) {
+    if (!ytExtraComments) return;
+    const custom = userCommentsByVid[v.id] || [];
+    const list = [
+      ...custom,
+      { u: v.author, ago: `${2026 - v.year} years ago · Uploader`, t: v.comment },
+      ...CLASSIC_COMMENTS,
+    ];
+    ytExtraComments.innerHTML = list.map((c) => `
+      <div class="ytc-row">
+        <div class="ytc-row-meta"><b>${c.u}</b><span>(${c.ago})</span></div>
+        <div>${c.t}</div>
+      </div>
+    `).join("");
+  }
+
+  ytCommentForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const txt = (ytCommentInput.value || "").trim();
+    if (!txt) return;
+    SFX.playClick();
+    const safe = txt.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
+    if (!userCommentsByVid[activeVid.id]) userCommentsByVid[activeVid.id] = [];
+    userCommentsByVid[activeVid.id].unshift({ u: "You (2005)", ago: "just now", t: safe });
+    ytCommentInput.value = "";
+    renderExtraComments(activeVid);
+    showToast("Posted 2006 comment!");
+  });
+
+  document.getElementById("ytFavBtn")?.addEventListener("click", () => {
+    SFX.playNotify();
+    showToast(`★ Added "${activeVid.title}" to 2006 Favorites!`);
+  });
+  document.getElementById("ytShareBtn")?.addEventListener("click", async () => {
+    SFX.playClick();
+    try { await navigator.clipboard.writeText("https://familypc.live"); } catch {}
+    showToast("Copied familypc.live link!");
+  });
+
+  // IE6 Back / Forward / Reload / Home
+  function stepUnlockedVideo(dir) {
+    SFX.playClick();
+    const pool = isUnlocked() ? VIDEOS : VIDEOS.filter((v) => v.free);
+    const cur = pool.findIndex((v) => v.id === activeVid.id);
+    const next = pool[(cur + dir + pool.length) % pool.length] || VIDEOS[0];
+    loadVideo(next, false);
+  }
+  document.getElementById("ie6Back")?.addEventListener("click", () => stepUnlockedVideo(-1));
+  document.getElementById("ie6Fwd")?.addEventListener("click", () => stepUnlockedVideo(1));
+  document.getElementById("ie6Reload")?.addEventListener("click", () => { SFX.playClick(); loadVideo(activeVid, false); });
+  document.getElementById("ie6Home")?.addEventListener("click", () => { SFX.playClick(); loadVideo(VIDEOS[0], false); });
 
   function stopYtIframe() {
     ytIframe.src = "";
@@ -288,6 +377,8 @@
     ytYear.textContent = String(v.year);
     ytComment.textContent = v.comment;
     ytDirectLink.href = `https://www.youtube.com/watch?v=${v.id}`;
+    if (ytEmbedInput) ytEmbedInput.value = `<object width="425" height="350"><param name="movie" value="http://www.youtube.com/v/${v.id}"></param></object>`;
+    renderExtraComments(v);
     dbNowPlaying.textContent = `YouTube 2006 · ${v.title} (${v.year})`;
 
     if (autoplay) {
@@ -357,7 +448,7 @@
         <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" ${idx >= 8 ? 'loading="lazy"' : ""} alt="" />
         <div class="yt06-itxt">
           <div class="yt06-ititle">${v.title}</div>
-          <div class="yt06-imeta">${v.year} · <span class="${open ? "yt-badge-free" : "yt-badge-lock"}">${open ? "FREE" : "🔒 LOCKED"}</span></div>
+          <div class="yt06-imeta">${v.year} · <span class="${open ? "yt-badge-free" : "yt-badge-lock"}">${open ? "UNLOCKED" : "🔒 LOCKED"}</span></div>
         </div>
       `;
       btn.addEventListener("click", () => {
@@ -738,8 +829,9 @@
             <span class="ac-fb-ttl">${v.title}</span>
           </div>
           <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" ${idx >= 16 ? 'loading="lazy"' : ""} alt="${v.title}" onerror="this.classList.add('img-err')" />
+          <span class="ac-hover-play">${open ? "▶ PLAY ON CRT" : "🔓 UNLOCK VIDEO"}</span>
           <span class="ac-num">#${String(v.num).padStart(3, "0")}</span>
-          <span class="ac-state ${open ? "free" : "lock"}">${open ? "▶ FREE" : "🔒 LOCKED"}</span>
+          <span class="ac-state ${open ? "free" : "lock"}">${open ? "▶ UNLOCKED" : "🔒 LOCKED"}</span>
         </div>
         <div class="ac-body">
           <div class="ac-title">${v.title}</div>
@@ -781,7 +873,7 @@
   function syncVaultStatus() {
     const u = isUnlocked();
     btnVaultStatus.classList.toggle("unlocked", u);
-    vaultStatusTxt.textContent = u ? "100 / 100 UNLOCKED" : "05 FREE · 95 LOCKED";
+    vaultStatusTxt.textContent = u ? "100 / 100 UNLOCKED" : "05 UNLOCKED · 95 LOCKED";
     document.getElementById("arcUnlockBtn").textContent = u ? "✓ All 100 Videos Unlocked" : "🔓 Unlock All 100 Videos";
   }
 

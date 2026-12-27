@@ -15,23 +15,27 @@
 <meta name="twitter:description" content="Boot up your 2005 family PC right in the browser. Real Windows XP, YouTube 2006, MSN Nudge, Winamp, MS Paint, Minesweeper & LimeWire." />
 <meta name="twitter:image" content="https://familypc.live/og.jpg" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<meta name="theme-color" content="#0A0B0F" />
+<link rel="apple-touch-icon" href="favicon.png" />
+<meta name="theme-color" content="#050608" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="crt-on">
-  <!-- TOP DARK STUDIO ARCHIVE BAR (cable99 / cartridge vibe) -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- TOP MUSEUM-GRADE DARK STUDIO BAR -->
   <header class="top-bar">
     <div class="tb-inner">
       <a href="#top" class="tb-brand">
         <span class="tb-logo-box">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="3" width="20" height="14" rx="2.5" stroke="#F4D35E" stroke-width="2" fill="#182745"/>
-            <path d="M4 13 Q9 9 14 12 T20 11 L20 15 L4 15 Z" fill="#4BA82E"/>
-            <rect x="8" y="17" width="8" height="2.5" fill="#C9C3B4"/>
-            <rect x="5" y="19.5" width="14" height="2" rx="1" fill="#A09887"/>
+            <rect x="2" y="3" width="20" height="14" rx="2.5" stroke="#F5C96B" stroke-width="1.8" fill="#132242"/>
+            <path d="M4 13 Q9 9 14 12 T20 11 L20 15 L4 15 Z" fill="#4DB830"/>
+            <circle cx="17.2" cy="7.2" r="1.4" fill="#FFF" fill-opacity="0.75"/>
+            <rect x="8.5" y="17" width="7" height="2.4" fill="#CFC8B8"/>
+            <rect x="5" y="19.4" width="14" height="2" rx="1" fill="#A09887"/>
           </svg>
         </span>
         <div class="tb-titles">
@@ -45,38 +49,52 @@
           <img src="avatar.jpg" alt="@crlaze" />
           <span>@crlaze</span>
         </a>
-        <button class="tb-pill" id="btnFan" type="button">PC FAN</button>
-        <button class="tb-pill active" id="btnSfx" type="button">● SFX</button>
-        <button class="tb-pill active" id="btnCrt" type="button">● CRT</button>
-        <button class="tb-pill" id="btnZoom" type="button">⛶ ZOOM PC</button>
+        <div class="tb-seg">
+          <button class="tb-pill" id="btnFan" type="button">PC FAN</button>
+          <button class="tb-pill active" id="btnSfx" type="button">● SFX</button>
+          <button class="tb-pill active" id="btnCrt" type="button">● CRT</button>
+        </div>
+        <button class="tb-pill tb-zoom-pill" id="btnZoom" type="button">⛶ ZOOM PC</button>
         <button class="tb-vault-pill" id="btnVaultStatus" type="button">
           <span class="tv-dot"></span>
-          <span id="vaultStatusTxt">05 FREE · 95 LOCKED</span>
+          <span id="vaultStatusTxt">05 UNLOCKED · 95 LOCKED</span>
         </button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- HERO: PHOTOREALISTIC 2005 BEDROOM DESK + LIVE INTERACTIVE CRT WINDOWS XP MONITOR -->
+    <!-- HERO: PHOTOREALISTIC 2005 MIDNIGHT BEDROOM DESK + SCULPTED TRINITRON CRT -->
     <section class="desk-section" id="deskSection">
       <div class="desk-frame" id="deskFrame">
-        <!-- Real 2005 Cozy Bedroom Desk Photograph -->
         <img class="desk-photo" src="desk_bg.jpg" alt="2005 family computer desk at midnight" />
+        <div class="desk-lamp-glow" aria-hidden="true"></div>
         <div class="desk-vignette" aria-hidden="true"></div>
         <div class="crt-ambient-glow" id="crtAmbientGlow" aria-hidden="true"></div>
 
-        <!-- PHYSICAL 2005 BEIGE/SILVER SONY TRINITRON CRT MONITOR -->
+        <!-- PHYSICAL 2005 SONY TRINITRON CRT MONITOR -->
         <div class="crt-rig" id="crtRig">
           <div class="crt-casing" id="crtCasing">
-            <!-- Recessed Glass CRT Bezel -->
+            <div class="crt-vents" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <!-- Recessed Obsidian Glass CRT Bezel -->
             <div class="crt-bezel-inner">
               <!-- LIVE INTERACTIVE WINDOWS XP SP2 DESKTOP -->
               <div class="xp-screen" id="xpScreen">
-                <!-- Iconic Bliss Rolling Hills Wallpaper -->
                 <div class="xp-wallpaper" id="xpWallpaper"></div>
                 <div class="xp-crt-scanlines" aria-hidden="true"></div>
                 <div class="xp-crt-glass" aria-hidden="true"></div>
+
+                <!-- Classic Green CRT OSD Easter Egg -->
+                <div class="crt-osd hidden" id="crtOsd">
+                  <div class="osd-title">SONY TRINITRON MULTISCAN E200</div>
+                  <div class="osd-row"><span>SIGNAL</span><b>1024 x 768 @ 85Hz</b></div>
+                  <div class="osd-row"><span>BRIGHTNESS</span><div class="osd-bar"><i style="width:92%"></i></div></div>
+                  <div class="osd-row"><span>CONTRAST</span><div class="osd-bar"><i style="width:88%"></i></div></div>
+                  <div class="osd-row"><span>PHOSPHOR</span><b>P22 WARM 2005</b></div>
+                </div>
 
                 <!-- Optional Restart Boot Splash Overlay -->
                 <div class="xp-boot-overlay hidden" id="xpBootOverlay">
@@ -89,36 +107,120 @@
                   <div class="xpb-sub">familypc.live · Curated by @crlaze</div>
                 </div>
 
-                <!-- LEFT DESKTOP SHORTCUT ICONS -->
+                <!-- LEFT DESKTOP SHORTCUTS (BESPOKE GLOSSY 2005 XP VECTOR ICONS!) -->
                 <div class="xp-icons" id="xpIcons">
                   <button class="xp-icon" data-open="youtube" type="button">
-                    <span class="xi-img xi-yt">▶</span>
+                    <span class="xi-svg">
+                      <svg viewBox="0 0 40 40" width="38" height="38">
+                        <defs>
+                          <linearGradient id="ytG" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FF5A4E"/>
+                            <stop offset="52%" stop-color="#D91B14"/>
+                            <stop offset="100%" stop-color="#8C0D09"/>
+                          </linearGradient>
+                        </defs>
+                        <rect x="3" y="6" width="34" height="28" rx="8" fill="url(#ytG)" stroke="#FFF" stroke-opacity="0.45" stroke-width="1.2"/>
+                        <path d="M7 9 Q20 14 33 9 L33 14 Q20 18 7 14 Z" fill="#FFF" fill-opacity="0.26"/>
+                        <polygon points="16,13.5 16,26.5 27.5,20" fill="#FFF"/>
+                      </svg>
+                    </span>
                     <span class="xi-lbl">YouTube 2006</span>
                   </button>
+
                   <button class="xp-icon" data-open="msn" type="button">
-                    <span class="xi-img xi-msn">💬</span>
+                    <span class="xi-svg">
+                      <svg viewBox="0 0 40 40" width="38" height="38">
+                        <defs>
+                          <linearGradient id="msnB" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#7DE2FF"/>
+                            <stop offset="100%" stop-color="#0E6DD9"/>
+                          </linearGradient>
+                          <linearGradient id="msnG" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#A3F05B"/>
+                            <stop offset="100%" stop-color="#228B22"/>
+                          </linearGradient>
+                        </defs>
+                        <circle cx="15" cy="13" r="5.5" fill="url(#msnG)" stroke="#FFF" stroke-width="1"/>
+                        <path d="M6 31 C6 22 10 19 15 19 C20 19 23 22 23 31 Z" fill="url(#msnG)" stroke="#FFF" stroke-width="1"/>
+                        <circle cx="25.5" cy="14.5" r="5.8" fill="url(#msnB)" stroke="#FFF" stroke-width="1.1"/>
+                        <path d="M16 33 C16 23.5 20.5 20.5 25.5 20.5 C30.5 20.5 34.5 23.5 34.5 33 Z" fill="url(#msnB)" stroke="#FFF" stroke-width="1.1"/>
+                      </svg>
+                    </span>
                     <span class="xi-lbl">MSN Messenger</span>
                   </button>
+
                   <button class="xp-icon" data-open="winamp" type="button">
-                    <span class="xi-img xi-wa">⚡</span>
+                    <span class="xi-svg">
+                      <svg viewBox="0 0 40 40" width="38" height="38">
+                        <defs>
+                          <linearGradient id="waBg" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#3F475E"/>
+                            <stop offset="100%" stop-color="#171A24"/>
+                          </linearGradient>
+                          <linearGradient id="waBolt" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FFF078"/>
+                            <stop offset="50%" stop-color="#FFB703"/>
+                            <stop offset="100%" stop-color="#E85D04"/>
+                          </linearGradient>
+                        </defs>
+                        <rect x="4" y="4" width="32" height="32" rx="8" fill="url(#waBg)" stroke="#94A3B8" stroke-width="1.3"/>
+                        <polygon points="22,6 10,22 19,22 16,34 30,17 21,17" fill="url(#waBolt)" stroke="#FFF" stroke-opacity="0.55" stroke-width="0.9"/>
+                      </svg>
+                    </span>
                     <span class="xi-lbl">Winamp 2.91</span>
                   </button>
+
                   <button class="xp-icon" data-open="paint" type="button">
-                    <span class="xi-img xi-pt">🎨</span>
+                    <span class="xi-svg">
+                      <svg viewBox="0 0 40 40" width="38" height="38">
+                        <path d="M20 5 C11 5 5 11.5 5 19.5 C5 27.5 11.5 34 20 34 C23.5 34 26 32 26 29.5 C26 27.8 24.8 26.8 24.8 25.5 C24.8 24 26.2 23 28 23 L31 23 C34 23 35.5 20.5 35.5 17.5 C35.5 10.5 28.5 5 20 5 Z" fill="#F8FAFC" stroke="#64748B" stroke-width="1.4"/>
+                        <circle cx="13" cy="15" r="2.7" fill="#EF4444"/>
+                        <circle cx="20" cy="11.5" r="2.7" fill="#FACC15"/>
+                        <circle cx="27.5" cy="14" r="2.7" fill="#22C55E"/>
+                        <circle cx="12.5" cy="23" r="2.7" fill="#2563EB"/>
+                        <circle cx="19" cy="28" r="2.4" fill="#A855F7"/>
+                      </svg>
+                    </span>
                     <span class="xi-lbl">MS Paint</span>
                   </button>
+
                   <button class="xp-icon" data-open="mine" type="button">
-                    <span class="xi-img xi-mn">💣</span>
+                    <span class="xi-svg">
+                      <svg viewBox="0 0 40 40" width="38" height="38">
+                        <rect x="4" y="4" width="32" height="32" rx="6" fill="#D4D0C8" stroke="#FFFFFF" stroke-width="1.4"/>
+                        <line x1="20" y1="8" x2="20" y2="32" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+                        <line x1="8" y1="20" x2="32" y2="20" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+                        <line x1="11.5" y1="11.5" x2="28.5" y2="28.5" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+                        <line x1="28.5" y1="11.5" x2="11.5" y2="28.5" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="20" cy="20" r="7.5" fill="#18181B"/>
+                        <circle cx="17.5" cy="17.5" r="2.2" fill="#FFFFFF"/>
+                      </svg>
+                    </span>
                     <span class="xi-lbl">Minesweeper</span>
                   </button>
+
                   <button class="xp-icon" data-open="limewire" type="button">
-                    <span class="xi-img xi-lw">🍋</span>
+                    <span class="xi-svg">
+                      <svg viewBox="0 0 40 40" width="38" height="38">
+                        <defs>
+                          <radialGradient id="lwG" cx="40%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#D9F99D"/>
+                            <stop offset="55%" stop-color="#84CC16"/>
+                            <stop offset="100%" stop-color="#3F6212"/>
+                          </radialGradient>
+                        </defs>
+                        <circle cx="20" cy="20" r="15" fill="url(#lwG)" stroke="#ECFCCB" stroke-width="1.6"/>
+                        <circle cx="20" cy="20" r="11" fill="none" stroke="#ECFCCB" stroke-opacity="0.7" stroke-width="1"/>
+                        <path d="M20 9 L20 31 M9 20 L31 20 M12.2 12.2 L27.8 27.8 M27.8 12.2 L12.2 27.8" stroke="#ECFCCB" stroke-opacity="0.85" stroke-width="1.2"/>
+                        <circle cx="20" cy="20" r="2.5" fill="#ECFCCB"/>
+                      </svg>
+                    </span>
                     <span class="xi-lbl">LimeWire Pro</span>
                   </button>
                 </div>
 
-                <!-- WINDOW 1: YOUTUBE 2006 (INTERNET EXPLORER 6 - OPEN BY DEFAULT!) -->
-                <div class="xp-win active" id="win-youtube" data-win="youtube" style="left: 88px; top: 12px; width: 492px; height: 432px; z-index: 20;">
+                <!-- WINDOW 1: YOUTUBE 2006 (IE6 - FIXED FOR NORMAL, MAXIMIZED & ULTRAWIDE!) -->
+                <div class="xp-win active" id="win-youtube" data-win="youtube" style="left: 90px; top: 12px; width: 536px; height: 478px; z-index: 20;">
                   <div class="xpw-bar" data-drag="win-youtube">
                     <div class="xpw-title"><span class="xpw-ico">🌐</span> YouTube - Broadcast Yourself. - Microsoft Internet Explorer</div>
                     <div class="xpw-btns">
@@ -127,76 +229,116 @@
                       <button class="xpw-b xpw-close" data-close="youtube" type="button" title="Close">×</button>
                     </div>
                   </div>
+
+                  <!-- Authentic IE6 Navigation + Address Chrome -->
                   <div class="ie6-addr">
+                    <div class="ie6-nav">
+                      <button class="ie6-nbtn" id="ie6Back" type="button" title="Previous classic">◀</button>
+                      <button class="ie6-nbtn" id="ie6Fwd" type="button" title="Next classic">▶</button>
+                      <button class="ie6-nbtn" id="ie6Reload" type="button" title="Reload">↻</button>
+                      <button class="ie6-nbtn" id="ie6Home" type="button" title="YouTube Home">⌂</button>
+                    </div>
                     <span class="ie6-lbl">Address</span>
                     <div class="ie6-url" id="ie6Url">http://www.youtube.com/watch?v=dMH0bHeiRNg</div>
                     <button class="ie6-go" id="ytRandomBtn" type="button">🎲 Random</button>
                   </div>
-                  <div class="yt06-body">
-                    <!-- Classic 2006 YouTube Top Bar -->
-                    <div class="yt06-hdr">
-                      <div class="yt06-brand">You<span>Tube</span><small>Broadcast Yourself™</small></div>
-                      <div class="yt06-tabs" id="ytTabs">
-                        <button class="yt06-tab active" data-cat="all" type="button">All 100</button>
-                        <button class="yt06-tab" data-cat="og" type="button">OG 05-08</button>
-                        <button class="yt06-tab" data-cat="gaming" type="button">Gaming</button>
-                        <button class="yt06-tab" data-cat="music" type="button">Music</button>
-                        <button class="yt06-tab" data-cat="flash" type="button">Flash</button>
-                        <button class="yt06-tab" data-cat="memes" type="button">Memes</button>
-                      </div>
-                    </div>
 
-                    <div class="yt06-main">
-                      <!-- Left: Classic 2006 Video Player + 5 Yellow Stars + Comment -->
-                      <div class="yt06-left">
-                        <div class="yt06-vtitle" id="ytTitle">Evolution of Dance</div>
-                        <div class="yt06-player" id="ytPlayerWrap">
-                          <!-- Click-to-play crisp thumbnail preview OR live YouTube iframe -->
-                          <div class="yt06-poster" id="ytPoster">
-                            <img id="ytPosterImg" src="https://i.ytimg.com/vi/dMH0bHeiRNg/hqdefault.jpg" alt="Video preview" />
-                            <button class="yt06-play-btn" id="ytPlayNowBtn" type="button">▶</button>
-                            <div class="yt06-bar">
-                              <span>▶ 0:00 / 2:44</span>
-                              <div class="yt06-prog"><span></span></div>
-                              <span>240p · 2006</span>
+                  <div class="yt06-body">
+                    <div class="yt06-page">
+                      <!-- Classic 2006 YouTube Top Bar -->
+                      <div class="yt06-hdr">
+                        <div class="yt06-brand">You<span>Tube</span><small>Broadcast Yourself™</small></div>
+                        <div class="yt06-tabs" id="ytTabs">
+                          <button class="yt06-tab active" data-cat="all" type="button">All 100</button>
+                          <button class="yt06-tab" data-cat="og" type="button">OG 05-08</button>
+                          <button class="yt06-tab" data-cat="gaming" type="button">Gaming</button>
+                          <button class="yt06-tab" data-cat="music" type="button">Music</button>
+                          <button class="yt06-tab" data-cat="flash" type="button">Flash</button>
+                          <button class="yt06-tab" data-cat="memes" type="button">Memes</button>
+                        </div>
+                      </div>
+
+                      <div class="yt06-main">
+                        <!-- Left: Classic 2006 Video Player + 5 Stars + Expanded 2006 Comments -->
+                        <div class="yt06-left">
+                          <div class="yt06-vtitle" id="ytTitle">Evolution of Dance</div>
+                          <div class="yt06-player" id="ytPlayerWrap">
+                            <div class="yt06-poster" id="ytPoster">
+                              <img id="ytPosterImg" src="https://i.ytimg.com/vi/dMH0bHeiRNg/hqdefault.jpg" alt="Video preview" />
+                              <button class="yt06-play-btn" id="ytPlayNowBtn" type="button">▶</button>
+                              <div class="yt06-bar">
+                                <span>▶ 0:00 / 2:44</span>
+                                <div class="yt06-prog"><span></span></div>
+                                <span>240p · 2006</span>
+                              </div>
+                            </div>
+                            <iframe id="ytIframe" class="hidden" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube 2006 Player"></iframe>
+                          </div>
+
+                          <div class="yt06-meta">
+                            <div class="yt06-stars" id="ytStars" title="Rate this video (2006 5-star system!)">
+                              <span data-s="1">★</span><span data-s="2">★</span><span data-s="3">★</span><span data-s="4">★</span><span data-s="5">★</span>
+                              <small id="ytRatingTxt">5.0 (41,902 ratings)</small>
+                            </div>
+                            <div class="yt06-views">Views: <b id="ytViews">312,491,204</b></div>
+                          </div>
+
+                          <div class="yt06-comment">
+                            <span class="ytc-user" id="ytAuthor">Judson Laipply</span> (<span id="ytYear">2006</span>):
+                            <span id="ytComment">most viewed video on youtube ever!!</span>
+                            <a id="ytDirectLink" href="https://www.youtube.com/watch?v=dMH0bHeiRNg" target="_blank" rel="noopener">Watch on YT ↗</a>
+                          </div>
+
+                          <!-- Expanded Authentic 2006 YouTube Info & Comments (Shines in Maximized & Ultrawide Zoom!) -->
+                          <div class="yt06-extra" id="ytExtra">
+                            <div class="yt06-actions">
+                              <button class="yt06-act" id="ytFavBtn" type="button">★ Add to Favorites</button>
+                              <button class="yt06-act" id="ytShareBtn" type="button">↗ Copy Video URL</button>
+                              <div class="yt06-embed-box">
+                                <span>Embed</span>
+                                <input id="ytEmbedInput" type="text" readonly value='<object width="425" height="350"><param name="movie" value="http://www.youtube.com/v/dMH0bHeiRNg"></param></object>' />
+                              </div>
+                            </div>
+
+                            <div class="yt06-tags">
+                              <span>Tags:</span>
+                              <b>2005</b><b>2006</b><b>nostalgia</b><b>viral</b><b>familypc</b><b>classic</b>
+                            </div>
+
+                            <div class="yt06-cbox">
+                              <div class="yt06-chead">
+                                <span>Comments &amp; Responses (2006 Archive)</span>
+                                <small>Rate 5 stars &amp; subscribe!</small>
+                              </div>
+                              <form class="yt06-cform" id="ytCommentForm">
+                                <input id="ytCommentInput" type="text" placeholder="Post a 2006 comment (e.g. 'first!! lol')..." autocomplete="off" />
+                                <button type="submit">Post Comment</button>
+                              </form>
+                              <div class="yt06-clist" id="ytExtraComments"></div>
                             </div>
                           </div>
-                          <iframe id="ytIframe" class="hidden" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube 2006 Player"></iframe>
                         </div>
 
-                        <div class="yt06-meta">
-                          <div class="yt06-stars" id="ytStars" title="Rate this video (2006 5-star system!)">
-                            <span data-s="1">★</span><span data-s="2">★</span><span data-s="3">★</span><span data-s="4">★</span><span data-s="5">★</span>
-                            <small id="ytRatingTxt">5.0 (41,902 ratings)</small>
+                        <!-- Right: 2006 Related Videos Queue -->
+                        <div class="yt06-right">
+                          <div class="yt06-rhead">
+                            <span>Related Videos</span>
+                            <span id="ytQueueCount">100</span>
                           </div>
-                          <div class="yt06-views">Views: <b id="ytViews">64,812,940</b></div>
+                          <div class="yt06-list" id="ytList"></div>
                         </div>
-
-                        <div class="yt06-comment">
-                          <span class="ytc-user" id="ytAuthor">Judson Laipply</span> (<span id="ytYear">2006</span>):
-                          <span id="ytComment">most viewed video on youtube ever!!</span>
-                          <a id="ytDirectLink" href="https://www.youtube.com/watch?v=dMH0bHeiRNg" target="_blank" rel="noopener">Watch on YT ↗</a>
-                        </div>
-                      </div>
-
-                      <!-- Right: 2006 Related Videos Queue -->
-                      <div class="yt06-right">
-                        <div class="yt06-rhead">
-                          <span>Related Videos</span>
-                          <span id="ytQueueCount">100</span>
-                        </div>
-                        <div class="yt06-list" id="ytList"></div>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <!-- WINDOW 2: MSN MESSENGER 7.5 (REAL WORKING NUDGE SCREEN SHAKE!) -->
-                <div class="xp-win" id="win-msn" data-win="msn" style="left: 588px; top: 22px; width: 258px; height: 410px; z-index: 22;">
+                <div class="xp-win" id="win-msn" data-win="msn" style="left: 632px; top: 18px; width: 268px; height: 464px; z-index: 22;">
                   <div class="xpw-bar" data-drag="win-msn">
                     <div class="xpw-title"><span class="xpw-ico">💬</span> xX_Shadow_Xx - Conversation</div>
                     <div class="xpw-btns">
                       <button class="xpw-b" data-min="msn" type="button">_</button>
+                      <button class="xpw-b" data-max="msn" type="button">□</button>
                       <button class="xpw-b xpw-close" data-close="msn" type="button">×</button>
                     </div>
                   </div>
@@ -211,7 +353,7 @@
                     <div class="msn-chat" id="msnChat">
                       <div class="mc-msg"><b>xX_Shadow_Xx says:</b><br />yo u getting on Halo 2 after homework??</div>
                       <div class="mc-msg"><b>xX_Shadow_Xx says:</b><br />bro check youtube rn that numa numa video is insane lmao</div>
-                      <div class="mc-msg sys">⚡ Tip: click <b>Send Nudge!</b> below to shake the whole screen!</div>
+                      <div class="mc-msg sys">⚡ Tip: click <b>Send Nudge!</b> below to shake the whole monitor!</div>
                     </div>
                     <div class="msn-toolbar">
                       <button class="msn-nudge-btn" id="msnNudgeBtn" type="button">🔔 Send Nudge!</button>
@@ -227,7 +369,7 @@
                 </div>
 
                 <!-- WINDOW 3: WINAMP 2.91 (REAL SYNTH AUDIO + LIVE 60FPS SPECTRUM!) -->
-                <div class="xp-win hidden" id="win-winamp" data-win="winamp" style="left: 168px; top: 88px; width: 320px; height: 222px; z-index: 24;">
+                <div class="xp-win hidden" id="win-winamp" data-win="winamp" style="left: 140px; top: 44px; width: 340px; height: 226px; z-index: 24;">
                   <div class="wa-bar" data-drag="win-winamp">
                     <span>⚡ WINAMP 2.91</span>
                     <button class="wa-x" data-close="winamp" type="button">×</button>
@@ -254,11 +396,12 @@
                 </div>
 
                 <!-- WINDOW 4: MS PAINT (REAL WORKING PIXEL DRAWING CANVAS!) -->
-                <div class="xp-win hidden" id="win-paint" data-win="paint" style="left: 140px; top: 36px; width: 520px; height: 392px; z-index: 25;">
+                <div class="xp-win hidden" id="win-paint" data-win="paint" style="left: 150px; top: 36px; width: 560px; height: 420px; z-index: 25;">
                   <div class="xpw-bar" data-drag="win-paint">
                     <div class="xpw-title"><span class="xpw-ico">🎨</span> untitled - Paint</div>
                     <div class="xpw-btns">
                       <button class="xpw-b" data-min="paint" type="button">_</button>
+                      <button class="xpw-b" data-max="paint" type="button">□</button>
                       <button class="xpw-b xpw-close" data-close="paint" type="button">×</button>
                     </div>
                   </div>
@@ -269,17 +412,17 @@
                       <button class="pt-tool" data-tool="spray" type="button">💨 Spray</button>
                       <button class="pt-tool" data-tool="eraser" type="button">⬜ Eraser</button>
                       <button class="pt-tool" id="ptClear" type="button">🗑️ Clear</button>
-                      <button class="pt-tool" id="ptSave" type="button">💾 Save</button>
+                      <button class="pt-tool" id="ptSave" type="button">💾 Save PNG</button>
                     </div>
                     <div class="pt-canvas-wrap">
-                      <canvas id="paintCv" width="490" height="270"></canvas>
+                      <canvas id="paintCv" width="530" height="295"></canvas>
                     </div>
                     <div class="pt-palette" id="paintPalette"></div>
                   </div>
                 </div>
 
                 <!-- WINDOW 5: MINESWEEPER (REAL PLAYABLE XP GAME!) -->
-                <div class="xp-win hidden" id="win-mine" data-win="mine" style="left: 258px; top: 44px; width: 258px; height: 326px; z-index: 26;">
+                <div class="xp-win hidden" id="win-mine" data-win="mine" style="left: 590px; top: 36px; width: 262px; height: 332px; z-index: 26;">
                   <div class="xpw-bar" data-drag="win-mine">
                     <div class="xpw-title"><span class="xpw-ico">💣</span> Minesweeper</div>
                     <div class="xpw-btns">
@@ -298,7 +441,7 @@
                 </div>
 
                 <!-- WINDOW 6: LIMEWIRE PRO (2005 COMEDY EASTER EGG!) -->
-                <div class="xp-win hidden" id="win-limewire" data-win="limewire" style="left: 190px; top: 64px; width: 454px; height: 310px; z-index: 27;">
+                <div class="xp-win hidden" id="win-limewire" data-win="limewire" style="left: 140px; top: 248px; width: 454px; height: 248px; z-index: 27;">
                   <div class="xpw-bar" data-drag="win-limewire">
                     <div class="xpw-title"><span class="xpw-ico">🍋</span> LimeWire PRO 4.9 (Totally Legit)</div>
                     <div class="xpw-btns">
@@ -348,6 +491,15 @@
                   </div>
                 </div>
 
+                <!-- CLASSIC WINDOWS XP TRAY BALLOON TOOLTIP -->
+                <div class="xp-balloon hidden" id="xpBalloon">
+                  <div class="xb-top">
+                    <span>💡 Welcome back to 2005!</span>
+                    <button id="xpBalloonClose" type="button" aria-label="Dismiss">×</button>
+                  </div>
+                  <p>Click <b>▶</b> to play 5 unlocked classics or hit <b>🔔 Send Nudge</b> to shake the monitor.</p>
+                </div>
+
                 <!-- WINDOWS XP START MENU -->
                 <div class="xp-start-menu hidden" id="xpStartMenu">
                   <div class="xsm-head">
@@ -393,10 +545,15 @@
 
             <!-- Physical CRT Monitor Bottom Bezel Bar -->
             <div class="crt-chin">
-              <div class="crt-brand">TRINITRON · MULTISCAN E200</div>
+              <div class="crt-brand-wrap">
+                <span class="crt-sony">SONY</span>
+                <span class="crt-brand">TRINITRON · MULTISCAN E200</span>
+              </div>
               <div class="crt-hw-btns">
+                <button class="crt-hw-b" id="btnOsd" type="button" title="CRT On-Screen Display">OSD</button>
                 <button class="crt-hw-b" id="btnDegauss" type="button" title="Magnetic CRT Degauss!">DEGAUSS</button>
                 <button class="crt-hw-b" id="btnReboot" type="button" title="Replay XP Boot Screen">REBOOT</button>
+                <span class="crt-hdd" title="HDD Activity"></span>
                 <span class="crt-led" title="CRT Power ON"></span>
               </div>
             </div>
@@ -407,10 +564,11 @@
         </div>
       </div>
 
-      <!-- COMPACT ACTION STRIP DIRECTLY BENEATH THE 2005 DESK (cable99.live style!) -->
+      <!-- ANODIZED HARDWARE DOCK DIRECTLY BENEATH THE 2005 DESK -->
       <div class="desk-bar">
         <div class="db-left">
-          <span class="db-live">● LIVE 2005 PC</span>
+          <span class="db-live"><i class="pulse-dot"></i> LIVE 2005 PC</span>
+          <span class="db-sep">/</span>
           <span class="db-now" id="dbNowPlaying">YouTube 2006 · Evolution of Dance (2006)</span>
         </div>
         <div class="db-actions">
@@ -423,9 +581,29 @@
           <button class="db-btn db-zoom" id="barZoomBtn" type="button">⛶ Zoom PC</button>
         </div>
       </div>
+
+      <!-- ARCHITECTURAL EDITORIAL SPECS STRIP -->
+      <div class="specs-strip">
+        <div class="sp-item">
+          <span class="sp-val">100</span>
+          <span class="sp-lbl">VERIFIED CLASSICS (2005-2012)</span>
+        </div>
+        <div class="sp-item">
+          <span class="sp-val">6 Apps</span>
+          <span class="sp-lbl">YT 2006 · MSN · WINAMP · PAINT · MINE · LIMEWIRE</span>
+        </div>
+        <div class="sp-item">
+          <span class="sp-val">85 Hz</span>
+          <span class="sp-lbl">TRINITRON CRT + REAL SYNTH XP AUDIO</span>
+        </div>
+        <div class="sp-item">
+          <span class="sp-val">0 MB</span>
+          <span class="sp-lbl">ZERO INSTALL · RUNS INSTANTLY IN BROWSER</span>
+        </div>
+      </div>
     </section>
 
-    <!-- BELOW THE FOLD: THE COMPLETE 100 CLASSIC 2005-2012 YOUTUBE ARCHIVE (cartridge.live editorial look!) -->
+    <!-- BELOW THE FOLD: THE COMPLETE 100 CLASSIC 2005-2012 YOUTUBE ARCHIVE -->
     <section class="archive" id="archive">
       <div class="archive-inner">
         <div class="arc-head">
@@ -448,7 +626,10 @@
             <button class="ap-btn" data-cat="flash" type="button">Flash &amp; Cartoons</button>
             <button class="ap-btn" data-cat="memes" type="button">Peak Memes</button>
           </div>
-          <input type="search" id="arcSearch" class="arc-search" placeholder="Search Numa Numa, Linkin Park, Halo, Nyan Cat..." />
+          <div class="arc-search-wrap">
+            <span class="as-ico">⌕</span>
+            <input type="search" id="arcSearch" class="arc-search" placeholder="Search Numa Numa, Linkin Park, Halo, Nyan Cat..." />
+          </div>
         </div>
 
         <div class="arc-grid" id="arcGrid"></div>
@@ -466,7 +647,7 @@
     </div>
   </footer>
 
-  <!-- ANTI-REPORT SMART @crlaze 2-STEP UNLOCK MODAL (Exact cartridge.live proven pattern!) -->
+  <!-- @crlaze 2-STEP VAULT PASS MODAL -->
   <div class="modal-bg hidden" id="gateModal" role="dialog" aria-modal="true">
     <div class="gate-card">
       <div class="gc-xp-bar">
@@ -483,11 +664,11 @@
             </div>
             <div class="gc-handle">@crlaze · familypc.live · 100 CLASSICS</div>
           </div>
-          <span class="gc-badge">5 free · 95 locked</span>
+          <span class="gc-badge">5 unlocked · 95 locked</span>
         </div>
 
         <h3 class="gc-title" id="gateTitle">Unlock the Full 2005 Vault</h3>
-        <p class="gc-sub">5 legendary classics + MSN Nudge, Winamp, MS Paint &amp; Minesweeper are open right away. Complete 2 quick steps on X to unlock all 95 remaining 2005-2012 videos.</p>
+        <p class="gc-sub">5 iconic classics + MSN Nudge, Winamp, MS Paint &amp; Minesweeper are unlocked right away. Complete 2 quick steps on X to unlock all 95 remaining 2005-2012 videos.</p>
 
         <!-- STEP 1 -->
         <div id="gateStep1">
