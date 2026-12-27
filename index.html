@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=3" />
+<link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body class="crt-on">
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -146,11 +146,16 @@
       </div>
     </button>
 
-    <button class="meme-float mf-r3" data-meme="butterfly" type="button" title="Send MSN Nudge!">
-      <span class="mf-emo">🦋🔔</span>
+    <button class="meme-float mf-r3" data-meme="twitter" type="button" title="Open Old Twitter 2007!">
+      <span class="mf-tw-ico">
+        <svg viewBox="0 0 36 36" width="32" height="32">
+          <rect x="2" y="2" width="32" height="32" rx="8" fill="#33CCFF" stroke="#BAE6FD" stroke-width="1.5"/>
+          <path d="M27.5 12.2c-.7.3-1.4.5-2.2.6.8-.5 1.4-1.2 1.7-2.1-.7.4-1.6.8-2.4.9-.7-.8-1.7-1.2-2.8-1.2-2.1 0-3.9 1.7-3.9 3.9 0 .3 0 .6.1.9-3.2-.2-6.1-1.7-8-4-.3.6-.5 1.2-.5 1.9 0 1.3.7 2.5 1.7 3.2-.6 0-1.2-.2-1.8-.5v.1c0 1.9 1.3 3.4 3.1 3.8-.3.1-.7.1-1 .1-.2 0-.5 0-.7-.1.5 1.5 1.9 2.7 3.6 2.7-1.3 1-3 1.7-4.8 1.7-.3 0-.6 0-.9-.1 1.7 1.1 3.8 1.7 5.9 1.7 7.1 0 11-5.9 11-11v-.5c.8-.5 1.4-1.2 1.9-2z" fill="#FFF"/>
+        </svg>
+      </span>
       <div class="mf-card-txt">
-        <b>xX_Shadow_Xx</b>
-        <span>sent you a Nudge!</span>
+        <b>twttr · 2007</b>
+        <span>"just setting up my twttr"</span>
       </div>
     </button>
 
@@ -200,7 +205,7 @@
         <button class="tb-pill tb-zoom-pill" id="btnZoom" type="button">⛶ ZOOM PC</button>
         <button class="tb-vault-pill" id="btnVaultStatus" type="button">
           <span class="tv-dot"></span>
-          <span id="vaultStatusTxt">05 UNLOCKED · 95 LOCKED</span>
+          <span id="vaultStatusTxt">03 UNLOCKED · 97 LOCKED</span>
         </button>
       </div>
     </div>
@@ -340,6 +345,24 @@
                       </svg>
                     </span>
                     <span class="xi-lbl">Minesweeper</span>
+                  </button>
+
+                  <button class="xp-icon" data-open="twitter" type="button">
+                    <span class="xi-svg">
+                      <svg viewBox="0 0 40 40" width="34" height="34">
+                        <defs>
+                          <linearGradient id="twG" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#7EE8FF"/>
+                            <stop offset="55%" stop-color="#33CCFF"/>
+                            <stop offset="100%" stop-color="#0284C7"/>
+                          </linearGradient>
+                        </defs>
+                        <rect x="3" y="3" width="34" height="34" rx="8" fill="url(#twG)" stroke="#E0F2FE" stroke-width="1.4"/>
+                        <path d="M6 6 Q20 12 34 6 L34 13 Q20 17 6 13 Z" fill="#FFF" fill-opacity="0.28"/>
+                        <path d="M30 13.4c-.8.4-1.6.6-2.5.7.9-.5 1.6-1.4 1.9-2.4-.8.5-1.8.9-2.8 1.1-.8-.8-1.9-1.4-3.2-1.4-2.4 0-4.4 2-4.4 4.4 0 .3 0 .7.1 1-3.6-.2-6.9-1.9-9-4.6-.4.7-.6 1.4-.6 2.2 0 1.5.8 2.9 2 3.7-.7 0-1.4-.2-2-.6v.1c0 2.1 1.5 3.9 3.5 4.3-.4.1-.8.2-1.2.2-.3 0-.6 0-.8-.1.6 1.8 2.2 3 4.1 3.1-1.5 1.2-3.4 1.9-5.5 1.9-.4 0-.7 0-1.1-.1 2 1.3 4.3 2 6.7 2 8.1 0 12.5-6.7 12.5-12.5v-.6c.9-.6 1.6-1.4 2.2-2.2z" fill="#FFF"/>
+                      </svg>
+                    </span>
+                    <span class="xi-lbl">Twitter 2007</span>
                   </button>
 
                   <button class="xp-icon" data-open="limewire" type="button">
@@ -722,7 +745,103 @@
                   </div>
                 </div>
 
-                <!-- WINDOW 7: UNLOCKABLE SECRET 2005 VAULT APP (GTA SA / CS 1.6 / CLUB PENGUIN / PINBALL / SECRET FOLDER / FLASH) -->
+                <!-- WINDOW 7: OLD TWITTER 2007 (AUTHENTIC #9AE4E8 SKY BLUE CLASSIC!) -->
+                <div class="xp-win hidden" id="win-twitter" data-win="twitter" style="left: 168px; top: 20px; width: 584px; height: 452px; z-index: 28;">
+                  <div class="xpw-bar" data-drag="win-twitter">
+                    <div class="xpw-title"><span class="xpw-ico">🐦</span> Twitter / Home (2007) - Microsoft Internet Explorer</div>
+                    <div class="xpw-btns">
+                      <button class="xpw-b" data-min="twitter" type="button">_</button>
+                      <button class="xpw-b" data-max="twitter" type="button">□</button>
+                      <button class="xpw-b xpw-close" data-close="twitter" type="button">×</button>
+                    </div>
+                  </div>
+                  <div class="ie6-addr">
+                    <span class="ie6-lbl">Address</span>
+                    <div class="ie6-url">http://twitter.com/home</div>
+                    <a class="ie6-go" href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener" style="text-decoration:none;">+ Follow @crlaze</a>
+                  </div>
+                  <div class="tw07-body">
+                    <div class="tw07-wrap">
+                      <div class="tw07-hdr">
+                        <div class="tw07-logo">twitter<span>2007</span></div>
+                        <div class="tw07-nav">
+                          <b>Home</b> · <span>Profile</span> · <span>Find People</span> · <a href="https://x.com/crlaze" target="_blank" rel="noopener">@crlaze ↗</a>
+                        </div>
+                      </div>
+                      <div class="tw07-cols">
+                        <div class="tw07-main">
+                          <form class="tw07-composer" id="tw07Form">
+                            <div class="tw07-ctop">
+                              <label for="tw07Input">What are you doing?</label>
+                              <span id="tw07Chars">140</span>
+                            </div>
+                            <textarea id="tw07Input" maxlength="140" rows="2" placeholder="Playing Halo 2 and watching Numa Numa on the family PC..."></textarea>
+                            <div class="tw07-cfoot">
+                              <small>Latest: <b>@crlaze</b> just dropped familypc.live!</small>
+                              <button type="submit">update</button>
+                            </div>
+                          </form>
+                          <div class="tw07-feed" id="tw07Feed">
+                            <div class="tw07-tweet">
+                              <img src="avatar.jpg" alt="@crlaze" />
+                              <div>
+                                <div class="tw07-tmeta"><b>crlaze</b> <span>just now · from web</span></div>
+                                <p>built my entire 2005 family PC in a browser (WinXP + YouTube 2006 + MSN Nudge + GTA SA + CS 1.6) 😭 follow to unlock all 97 locked videos &amp; secret apps!</p>
+                              </div>
+                            </div>
+                            <div class="tw07-tweet">
+                              <span class="tw07-av-box" style="background:#38BDF8;">j</span>
+                              <div>
+                                <div class="tw07-tmeta"><b>jack</b> <span>Mar 21, 2006 · from SMS</span></div>
+                                <p>just setting up my twttr</p>
+                              </div>
+                            </div>
+                            <div class="tw07-tweet">
+                              <span class="tw07-av-box" style="background:#F97316;">xX</span>
+                              <div>
+                                <div class="tw07-tmeta"><b>xX_Shadow_Xx</b> <span>12 mins ago · from AIM</span></div>
+                                <p>downloading Linkin_Park_Numb.mp3.exe on LimeWire rn hope it doesnt kill the family computer lol</p>
+                              </div>
+                            </div>
+                            <div class="tw07-tweet">
+                              <span class="tw07-av-box" style="background:#22C55E;">🐳</span>
+                              <div>
+                                <div class="tw07-tmeta"><b>FailWhale</b> <span>41 mins ago · from twitter.com</span></div>
+                                <p>Twitter is over capacity! Too many people are clicking Send Nudge on familypc.live 🐳</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <aside class="tw07-side">
+                          <div class="tw07-me">
+                            <img src="avatar.jpg" alt="Crlaze" />
+                            <div>
+                              <b>@crlaze</b>
+                              <small>100 classics · 2005</small>
+                            </div>
+                          </div>
+                          <div class="tw07-stats">
+                            <div><b>2005</b><span>year</span></div>
+                            <div><b>100</b><span>videos</span></div>
+                            <div><b>13</b><span>apps</span></div>
+                          </div>
+                          <a href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener" class="tw07-follow-btn">✓ Follow @crlaze on X</a>
+                          <button type="button" class="tw07-unlock-btn" id="tw07UnlockBtn">🔓 Unlock All 97 Videos</button>
+                          <div class="tw07-trends">
+                            <b>Trending · 2007</b>
+                            <span>#NumaNuma</span>
+                            <span>#Halo3Believe</span>
+                            <span>#CharlieBitMe</span>
+                            <span>#LinkinPark</span>
+                            <span>#familypc</span>
+                          </div>
+                        </aside>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- WINDOW 8: UNLOCKABLE SECRET 2005 VAULT APP (GTA SA / CS 1.6 / CLUB PENGUIN / PINBALL / SECRET FOLDER / FLASH) -->
                 <div class="xp-win hidden" id="win-secret" data-win="secret" style="left: 182px; top: 38px; width: 520px; height: 416px; z-index: 28;">
                   <div class="xpw-bar" data-drag="win-secret">
                     <div class="xpw-title" id="secWinTitle"><span class="xpw-ico">🔓</span> Secret 2005 Vault App</div>
@@ -740,7 +859,7 @@
                     <span>💡 Welcome back to 2005!</span>
                     <button id="xpBalloonClose" type="button" aria-label="Dismiss">×</button>
                   </div>
-                  <p>Click <b>▶</b> to play 5 unlocked classics or hit <b>🔔 Send Nudge</b> to shake the monitor.</p>
+                  <p>Click <b>▶</b> to play unlocked classics or hit <b>🔔 Send Nudge</b> to shake the monitor.</p>
                 </div>
 
                 <!-- WINDOWS XP START MENU -->
@@ -753,6 +872,7 @@
                     <div class="xsm-left">
                       <button class="xsm-item" data-open="youtube" type="button"><span>📺</span><div><b>YouTube 2006</b><small>100 viral classics</small></div></button>
                       <button class="xsm-item" data-open="msn" type="button"><span>💬</span><div><b>MSN Messenger</b><small>Send a Nudge!</small></div></button>
+                      <button class="xsm-item" data-open="twitter" type="button"><span>🐦</span><div><b>Twitter 2007</b><small>Classic 140-char feed</small></div></button>
                       <button class="xsm-item" data-open="winamp" type="button"><span>⚡</span><div><b>Winamp 2.91</b><small>2005 radio synth</small></div></button>
                       <button class="xsm-item" data-open="paint" type="button"><span>🎨</span><div><b>MS Paint</b><small>Draw pixel art</small></div></button>
                       <button class="xsm-item" data-open="mine" type="button"><span>💣</span><div><b>Minesweeper</b><small>Classic 9x9</small></div></button>
@@ -816,6 +936,7 @@
         </div>
         <div class="db-actions">
           <button class="db-btn" data-open="youtube" type="button">📺 YouTube 2006</button>
+          <button class="db-btn db-tw" data-open="twitter" type="button">🐦 Twitter 2007</button>
           <button class="db-btn db-nudge" id="barNudgeBtn" type="button">🔔 MSN Nudge</button>
           <button class="db-btn" data-open="winamp" type="button">⚡ Winamp</button>
           <button class="db-btn" data-open="paint" type="button">🎨 Paint</button>
@@ -834,8 +955,8 @@
           <span class="sp-lbl">VERIFIED CLASSICS (2005-2012)</span>
         </div>
         <div class="sp-item">
-          <span class="sp-val">12 Apps</span>
-          <span class="sp-lbl">YT 06 · MSN · WINAMP · GTA SA · CS 1.6 · PINBALL</span>
+          <span class="sp-val">13 Apps</span>
+          <span class="sp-lbl">YT 06 · TWITTER 07 · MSN · GTA SA · CS 1.6 · PINBALL</span>
         </div>
         <div class="sp-item">
           <span class="sp-val">85 Hz</span>
@@ -909,11 +1030,11 @@
             </div>
             <div class="gc-handle">@crlaze · familypc.live · 100 CLASSICS</div>
           </div>
-          <span class="gc-badge">5 unlocked · 95 locked</span>
+          <span class="gc-badge">3 unlocked · 97 locked</span>
         </div>
 
         <h3 class="gc-title" id="gateTitle">Unlock the Full 2005 Vault</h3>
-        <p class="gc-sub">5 iconic classics + MSN Nudge, Winamp, MS Paint &amp; Minesweeper are unlocked right away. Complete 2 quick steps on X to unlock all 95 remaining 2005-2012 videos.</p>
+        <p class="gc-sub">3 iconic classics + Twitter 2007, MSN Nudge, Winamp, MS Paint &amp; Minesweeper are unlocked right away. Complete 2 quick steps on X to unlock all 97 remaining 2005-2012 videos &amp; 6 secret XP games.</p>
 
         <!-- STEP 1 -->
         <div id="gateStep1">
@@ -954,8 +1075,8 @@
   <!-- Toast notification -->
   <div class="toast hidden" id="toast"></div>
 
-  <script src="videos.js?v=3"></script>
-  <script src="sfx.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="videos.js?v=4"></script>
+  <script src="sfx.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

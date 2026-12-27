@@ -16,6 +16,7 @@
   const WIN_LABELS = {
     youtube: "🌐 YouTube 2006",
     msn: "💬 MSN Messenger",
+    twitter: "🐦 Twitter 2007",
     winamp: "⚡ Winamp 2.91",
     paint: "🎨 untitled - Paint",
     mine: "💣 Minesweeper",
@@ -367,7 +368,7 @@
     if (!canWatch(v)) {
       SFX.playError();
       pendingVideoAfterUnlock = v;
-      openGateModal(`Unlock "${v.title}" + 94 More Classics`);
+      openGateModal(`Unlock "${v.title}" + 96 More Classics`);
       return;
     }
     activeVid = v;
@@ -845,7 +846,7 @@
         SFX.playClick();
         if (!open) {
           pendingVideoAfterUnlock = v;
-          openGateModal(`Unlock "${v.title}" + 94 More Classics`);
+          openGateModal(`Unlock "${v.title}" + 96 More Classics`);
           return;
         }
         focusWin("youtube");
@@ -986,10 +987,38 @@
     el.addEventListener("click", () => openSecretApp(el.dataset.lockedApp));
   });
 
+  // ===== OLD TWITTER 2007 LIVE TWEET COMPOSER =====
+  const tw07Form = document.getElementById("tw07Form");
+  const tw07Input = document.getElementById("tw07Input");
+  const tw07Chars = document.getElementById("tw07Chars");
+  const tw07Feed = document.getElementById("tw07Feed");
+  tw07Input?.addEventListener("input", () => {
+    if (tw07Chars) tw07Chars.textContent = String(140 - tw07Input.value.length);
+  });
+  tw07Form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const txt = (tw07Input.value || "").trim();
+    if (!txt) return;
+    SFX.playNotify();
+    const safe = txt.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
+    const row = document.createElement("div");
+    row.className = "tw07-tweet";
+    row.innerHTML = `<span class="tw07-av-box" style="background:#0084B4;">U</span><div><div class="tw07-tmeta"><b>you_2007</b> <span>just now · from familypc.live</span></div><p>${safe}</p></div>`;
+    tw07Feed.prepend(row);
+    tw07Input.value = "";
+    if (tw07Chars) tw07Chars.textContent = "140";
+    showToast("Tweeted to 2007 timeline!");
+  });
+  document.getElementById("tw07UnlockBtn")?.addEventListener("click", () => {
+    SFX.playClick();
+    openGateModal("Unlock All 97 Locked Classics + 6 Secret Games");
+  });
+
   // Floating & Flying 2005 Side Memes interactions!
   document.querySelectorAll("[data-meme]").forEach((el) => {
     el.addEventListener("click", () => {
       const m = el.dataset.meme;
+      if (m === "twitter") { SFX.playClick(); focusWin("twitter"); return; }
       if (m === "butterfly") { sendNudge(); return; }
       if (m === "cd") { SFX.playClick(); focusWin("winamp"); if (!SFX.winampPlaying) { SFX.startWinamp(); syncWinampUI(); } return; }
       if (m === "clippy") { SFX.playNotify(); showToast("Clippy: Try clicking 🔒 GTA SA, CS 1.6, or Send Nudge!"); return; }
@@ -1015,7 +1044,7 @@
   function syncVaultStatus() {
     const u = isUnlocked();
     btnVaultStatus.classList.toggle("unlocked", u);
-    vaultStatusTxt.textContent = u ? "100 / 100 UNLOCKED" : "05 UNLOCKED · 95 LOCKED";
+    vaultStatusTxt.textContent = u ? "100 / 100 UNLOCKED" : "03 UNLOCKED · 97 LOCKED";
     document.getElementById("arcUnlockBtn").textContent = u ? "✓ All 100 Videos Unlocked" : "🔓 Unlock All 100 Videos";
     document.querySelectorAll(".xp-icon-locked").forEach((el) => el.classList.toggle("is-unlocked", u));
     document.querySelectorAll(".db-lock-chip").forEach((el) => {

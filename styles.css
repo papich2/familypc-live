@@ -735,19 +735,21 @@ body.zoom-xp .xp-crt-glass { opacity: 0.35; }
 @keyframes xpSlide { from { transform: translateX(-46px); } to { transform: translateX(174px); } }
 .xpb-sub { font-family: var(--mono); font-size: 11px; color: #888; margin-top: 8px; }
 
-/* DESKTOP SHORTCUT ICONS (2 COLUMNS: 6 UNLOCKED + 6 LOCKED 2005 SECRETS!) */
+/* DESKTOP SHORTCUT ICONS (2 COLUMNS: 7 UNLOCKED + 6 LOCKED 2005 SECRETS!) */
 .xp-icons {
   position: absolute;
-  top: 12px;
+  top: 8px;
   left: 8px;
-  bottom: 40px;
+  bottom: 38px;
   z-index: 5;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
 }
 .xp-icons-col2 {
   left: 88px;
+  gap: 10px;
+  top: 10px;
 }
 .xp-icon {
   position: relative;
@@ -755,15 +757,16 @@ body.zoom-xp .xp-crt-glass { opacity: 0.35; }
   background: transparent;
   border: 1px solid transparent;
   border-radius: 5px;
-  padding: 4px 2px;
+  padding: 2px 2px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   cursor: pointer;
   color: #FFFFFF;
   transition: background 0.12s, border-color 0.12s, transform 0.14s;
 }
+.xp-icon svg { width: 34px; height: 34px; }
 .xp-icon:hover {
   background: rgba(49, 106, 197, 0.48);
   border-color: rgba(255, 255, 255, 0.55);
@@ -797,6 +800,152 @@ body.zoom-xp .xp-crt-glass { opacity: 0.35; }
   text-align: center;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.96), 0 0 5px rgba(0, 0, 0, 0.85);
 }
+
+/* OLD TWITTER 2007 WINDOW (#9AE4E8 SKY BLUE NOSTALGIA!) */
+.tw07-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #9AE4E8 0%, #C0DEED 36%, #DDEEF6 100%);
+  padding: 10px;
+  font-family: "Lucida Grande", "Tahoma", Arial, sans-serif;
+  color: #222;
+}
+.tw07-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.tw07-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.tw07-logo {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: #FFFFFF;
+  text-shadow: 0 2px 0 #1A9AC9, 0 0 8px rgba(0, 120, 180, 0.35);
+}
+.tw07-logo span {
+  margin-left: 5px;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  background: #0284C7;
+  padding: 2px 6px;
+  border-radius: 999px;
+  vertical-align: middle;
+  text-shadow: none;
+}
+.tw07-nav {
+  background: #FFFFFF;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 10px;
+  color: #0084B4;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.tw07-nav a { color: #0084B4; font-weight: 700; text-decoration: none; }
+.tw07-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) 172px;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  background: #FFFFFF;
+}
+.tw07-main { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+.tw07-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #E5E7EB;
+}
+.tw07-ctop { display: flex; justify-content: space-between; align-items: baseline; }
+.tw07-ctop label { font-size: 13px; font-weight: 700; color: #333; }
+.tw07-ctop span { font-family: Georgia, serif; font-size: 16px; font-weight: 700; color: #94A3B8; }
+.tw07-composer textarea {
+  width: 100%;
+  resize: none;
+  padding: 6px 8px;
+  border: 1.5px solid #B6D7E8;
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  outline: none;
+}
+.tw07-composer textarea:focus { border-color: #33CCFF; }
+.tw07-cfoot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tw07-cfoot small { font-size: 9.5px; color: #666; }
+.tw07-cfoot button {
+  padding: 4px 13px;
+  border-radius: 4px;
+  border: 1px solid #B5B5B5;
+  background: linear-gradient(180deg, #FFFFFF, #E2E2E2);
+  color: #333;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tw07-cfoot button:hover { background: #33CCFF; border-color: #0284C7; color: #FFF; }
+.tw07-feed { display: flex; flex-direction: column; }
+.tw07-tweet {
+  display: flex;
+  gap: 9px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #D8E2E8;
+  font-size: 10.5px;
+  line-height: 1.38;
+}
+.tw07-tweet:last-child { border-bottom: none; }
+.tw07-tweet img, .tw07-av-box {
+  width: 34px; height: 34px; border-radius: 4px; flex-shrink: 0; object-fit: cover;
+  border: 1px solid #CBD5E1;
+}
+.tw07-av-box {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #FFF; font-weight: 800; font-size: 13px;
+}
+.tw07-tmeta b { color: #0084B4; }
+.tw07-tmeta span { color: #888; font-size: 9.5px; margin-left: 4px; }
+.tw07-tweet p { margin-top: 2px; color: #222; }
+.tw07-side {
+  background: #DDEEF6;
+  border-left: 1px solid #B7DCEB;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.tw07-me { display: flex; align-items: center; gap: 8px; }
+.tw07-me img { width: 32px; height: 32px; border-radius: 4px; border: 1px solid #FFF; object-fit: cover; }
+.tw07-me b { display: block; font-size: 11.5px; color: #006699; }
+.tw07-me small { font-size: 9px; color: #556; }
+.tw07-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  padding: 6px 0; border-top: 1px solid #BCDCEB; border-bottom: 1px solid #BCDCEB; text-align: center;
+}
+.tw07-stats b { display: block; font-size: 12px; color: #006699; }
+.tw07-stats span { font-size: 8.5px; color: #556; }
+.tw07-follow-btn {
+  display: block; text-align: center; padding: 6px 8px; border-radius: 4px;
+  background: linear-gradient(180deg, #4FD1FF, #0099CC); color: #FFF;
+  font-size: 10.5px; font-weight: 700; text-decoration: none; border: 1px solid #0077A3;
+}
+.tw07-unlock-btn {
+  padding: 6px 8px; border-radius: 4px; border: 1px solid #D97706;
+  background: linear-gradient(180deg, #FEF08A, #F59E0B); color: #451A03;
+  font-size: 10px; font-weight: 700; cursor: pointer;
+}
+.tw07-trends { display: flex; flex-direction: column; gap: 3px; font-size: 10px; }
+.tw07-trends b { color: #334; margin-bottom: 2px; }
+.tw07-trends span { color: #0084B4; }
+.mf-tw-ico svg { display: block; }
+.db-tw { border-color: rgba(51, 204, 255, 0.45); color: #7EE8FF; background: rgba(51, 204, 255, 0.10); }
+.db-tw:hover { border-color: rgba(51, 204, 255, 0.8); background: rgba(51, 204, 255, 0.20); }
 
 /* SECRET UNLOCKABLE 2005 APPS WINDOW BODY */
 .sec-body {

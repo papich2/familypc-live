@@ -37,7 +37,7 @@ window.D05_VIDEOS = [
     "cat": "gaming",
     "views": "52,901,334",
     "author": "PALS FOR LIFE",
-    "free": true,
+    "free": false,
     "comment": "at least i have chicken"
   },
   {
@@ -48,7 +48,7 @@ window.D05_VIDEOS = [
     "cat": "memes",
     "views": "1,590,411,008",
     "author": "RickAstleyVEVO",
-    "free": true,
+    "free": false,
     "comment": "bro i thought this was GTA IV gameplay..."
   },
   {
