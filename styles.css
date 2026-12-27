@@ -39,10 +39,13 @@ body {
     radial-gradient(ellipse 42% 32% at 85% 30%, rgba(52, 211, 153, 0.05), transparent 72%);
 }
 
-/* ===== FLOATING & FLYING 2005 INTERNET MEMES (FLANKING BOTH SIDES!) ===== */
+/* ===== FLOATING & FLYING 2005 INTERNET MEMES (ANCHORED TO HERO DESK - NEVER OVERLAPS ARCHIVE!) ===== */
 .meme-stage {
-  position: fixed;
-  inset: 60px 0 0 0;
+  position: absolute;
+  top: 60px;
+  left: 0;
+  right: 0;
+  height: 820px;
   pointer-events: none;
   z-index: 12;
   overflow: hidden;
