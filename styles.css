@@ -39,6 +39,220 @@ body {
     radial-gradient(ellipse 42% 32% at 85% 30%, rgba(52, 211, 153, 0.05), transparent 72%);
 }
 
+/* ===== FLOATING & FLYING 2005 INTERNET MEMES (FLANKING BOTH SIDES!) ===== */
+.meme-stage {
+  position: fixed;
+  inset: 60px 0 0 0;
+  pointer-events: none;
+  z-index: 12;
+  overflow: hidden;
+}
+body.zoom-xp .meme-stage { display: none; }
+
+.meme-fly {
+  position: absolute;
+  pointer-events: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.72));
+  transition: filter 0.2s;
+}
+.meme-fly:hover { filter: drop-shadow(0 0 18px rgba(245, 201, 107, 0.65)); }
+.meme-nyan {
+  top: 22px;
+  left: -180px;
+  animation: nyanFly 26s linear infinite;
+}
+@keyframes nyanFly {
+  0% { transform: translateX(0) translateY(0px); opacity: 0; }
+  4% { opacity: 0.96; }
+  25% { transform: translateX(30vw) translateY(-10px); }
+  50% { transform: translateX(62vw) translateY(8px); }
+  75% { transform: translateX(92vw) translateY(-8px); }
+  94% { opacity: 0.96; }
+  100% { transform: translateX(calc(100vw + 240px)) translateY(0px); opacity: 0; }
+}
+.mf-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(8, 10, 15, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--warm);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.meme-nyan-2 {
+  bottom: 26px;
+  right: -340px;
+  animation: leeroyFly 34s linear infinite 9s;
+}
+@keyframes leeroyFly {
+  0% { transform: translateX(0); opacity: 0; }
+  5% { opacity: 0.9; }
+  92% { opacity: 0.9; }
+  100% { transform: translateX(calc(-100vw - 420px)); opacity: 0; }
+}
+.mf-fly-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 93, 56, 0.24), rgba(14, 16, 23, 0.92));
+  border: 1px solid rgba(255, 93, 56, 0.5);
+  color: #FFE4DC;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.meme-float {
+  position: absolute;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: rgba(14, 17, 25, 0.84);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+}
+.meme-float:hover {
+  border-color: rgba(245, 201, 107, 0.65);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 26px rgba(245, 201, 107, 0.2);
+}
+.mf-card-txt { display: flex; flex-direction: column; gap: 2px; }
+.mf-card-txt b { font-family: var(--mono); font-size: 10.5px; color: var(--ink); letter-spacing: 0.04em; }
+.mf-card-txt span { font-family: var(--mono); font-size: 9px; color: var(--warm); }
+.mf-emo { font-size: 24px; line-height: 1; }
+.mf-cd svg { animation: spinSlow 9s linear infinite; display: block; }
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Clippy Speech Bubble Meme */
+.mf-l1 {
+  left: 18px; top: 88px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  animation: bobA 5.8s ease-in-out infinite;
+}
+.mf-bubble {
+  max-width: 175px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #FFFFE1;
+  border: 1.5px solid #1E293B;
+  color: #111;
+  font-family: var(--xp-font);
+  font-size: 10.5px;
+  line-height: 1.32;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+.mf-clippy { margin-left: 18px; margin-top: 4px; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7)); }
+
+/* Left Wing Stack */
+.mf-l2 { left: 20px; top: 274px; animation: bobB 6.6s ease-in-out infinite; }
+.mf-l3 {
+  left: 18px; top: 382px;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  width: 186px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid #2563EB;
+  background: #ECE9D8;
+  color: #111;
+  animation: bobA 7.2s ease-in-out infinite 1s;
+}
+.mf-err-bar {
+  padding: 3px 7px;
+  background: linear-gradient(180deg, #4BA0FF, #0054E3);
+  color: #FFF;
+  font-family: var(--xp-font);
+  font-size: 9.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+}
+.mf-err-bar i { font-style: normal; background: #D5361A; padding: 0 4px; border-radius: 2px; }
+.mf-err-body { display: flex; align-items: center; gap: 8px; padding: 8px; font-family: var(--xp-font); font-size: 10px; }
+.mf-err-body b { display: block; color: #111; font-size: 10.5px; }
+.mf-err-body small { color: #B45309; font-weight: 700; font-size: 9px; }
+.mf-err-x {
+  width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%;
+  background: #DC2626; color: #FFF; font-weight: 900; font-size: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.mf-l4 { left: 24px; top: 498px; animation: bobB 6.1s ease-in-out infinite 1.5s; }
+
+/* Right Wing Stack */
+.mf-r1 {
+  right: 20px; top: 96px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  border-color: rgba(245, 158, 11, 0.45);
+  background: linear-gradient(160deg, rgba(24, 20, 14, 0.9), rgba(10, 12, 18, 0.92));
+  animation: bobB 6.2s ease-in-out infinite;
+}
+.mf-cheat-badge { font-family: var(--mono); font-size: 8.5px; color: #22C55E; font-weight: 700; letter-spacing: 0.08em; }
+.mf-cheat-code { font-family: Impact, Arial, sans-serif; font-size: 20px; letter-spacing: 0.08em; color: #F5C96B; line-height: 1; }
+.mf-cheat-sub { font-family: var(--mono); font-size: 9px; color: var(--muted); }
+
+.mf-r2 { right: 18px; top: 214px; animation: bobA 5.9s ease-in-out infinite 0.7s; }
+.mf-r3 { right: 24px; top: 326px; border-color: rgba(255, 93, 56, 0.45); animation: bobB 6.8s ease-in-out infinite 1.2s; }
+.mf-r4 { right: 20px; top: 432px; border-color: rgba(250, 204, 21, 0.35); animation: bobA 6.4s ease-in-out infinite 0.4s; }
+.mf-cs-dot {
+  padding: 3px 6px; border-radius: 5px;
+  background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #FACC15; font-family: var(--mono); font-size: 9px; font-weight: 800;
+}
+
+@keyframes bobA {
+  0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+  50% { transform: translateY(-9px) rotate(1deg); }
+}
+@keyframes bobB {
+  0%, 100% { transform: translateY(0px) rotate(1.1deg); }
+  50% { transform: translateY(8px) rotate(-1deg); }
+}
+
+/* Hug the desk gracefully on ultrawide 2560-3440px screens; scale neatly on laptops */
+@media (min-width: 1980px) {
+  .mf-l1 { left: clamp(32px, 5vw, 170px); }
+  .mf-l2 { left: clamp(44px, 6.2vw, 210px); }
+  .mf-l3 { left: clamp(28px, 4.5vw, 155px); }
+  .mf-l4 { left: clamp(50px, 6.8vw, 220px); }
+  .mf-r1 { right: clamp(36px, 5.2vw, 180px); }
+  .mf-r2 { right: clamp(46px, 6.4vw, 215px); }
+  .mf-r3 { right: clamp(30px, 4.6vw, 160px); }
+  .mf-r4 { right: clamp(48px, 6.6vw, 215px); }
+}
+@media (max-width: 1480px) {
+  .meme-float { transform: scale(0.86); }
+  .mf-l1, .mf-l2, .mf-l3, .mf-l4 { left: 6px; }
+  .mf-r1, .mf-r2, .mf-r3, .mf-r4 { right: 6px; }
+}
+@media (max-width: 1220px) {
+  .meme-float { display: none; }
+}
+
 /* ===== TOP MUSEUM-GRADE DARK STUDIO BAR ===== */
 .top-bar {
   position: sticky;
@@ -521,18 +735,22 @@ body.zoom-xp .xp-crt-glass { opacity: 0.35; }
 @keyframes xpSlide { from { transform: translateX(-46px); } to { transform: translateX(174px); } }
 .xpb-sub { font-family: var(--mono); font-size: 11px; color: #888; margin-top: 8px; }
 
-/* DESKTOP SHORTCUT ICONS (BESPOKE GLOSSY 2005 SVG) */
+/* DESKTOP SHORTCUT ICONS (2 COLUMNS: 6 UNLOCKED + 6 LOCKED 2005 SECRETS!) */
 .xp-icons {
   position: absolute;
   top: 12px;
-  left: 10px;
+  left: 8px;
   bottom: 40px;
   z-index: 5;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
+}
+.xp-icons-col2 {
+  left: 88px;
 }
 .xp-icon {
+  position: relative;
   width: 76px;
   background: transparent;
   border: 1px solid transparent;
@@ -544,21 +762,89 @@ body.zoom-xp .xp-crt-glass { opacity: 0.35; }
   gap: 3px;
   cursor: pointer;
   color: #FFFFFF;
-  transition: background 0.12s, border-color 0.12s;
+  transition: background 0.12s, border-color 0.12s, transform 0.14s;
 }
 .xp-icon:hover {
   background: rgba(49, 106, 197, 0.48);
   border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-1px);
 }
 .xi-svg {
+  position: relative;
   display: inline-flex;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
 }
+.xi-lock-pin {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FBD987, #D97706);
+  border: 1.5px solid #111;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  line-height: 1;
+}
+.xp-icon-locked.is-unlocked .xi-lock-pin { display: none; }
 .xi-lbl {
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.15;
   text-align: center;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.96), 0 0 5px rgba(0, 0, 0, 0.85);
+}
+
+/* SECRET UNLOCKABLE 2005 APPS WINDOW BODY */
+.sec-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: #0F1219;
+  color: #F5F2EB;
+  padding: 16px;
+  font-family: var(--sans);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sec-hero {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(245, 201, 107, 0.16), rgba(36, 94, 220, 0.18));
+  border: 1px solid rgba(245, 201, 107, 0.35);
+}
+.sec-hero h3 { font-size: 18px; font-weight: 800; color: #FFF; }
+.sec-hero p { margin-top: 4px; font-size: 12px; color: #CBD5E1; line-height: 1.45; }
+.sec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.sec-btn {
+  padding: 11px 12px;
+  border-radius: 9px;
+  background: #1A1F2E;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFF;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.12s, border-color 0.12s;
+}
+.sec-btn:hover { transform: translateY(-1px); border-color: var(--warm); }
+.sec-btn b { font-family: var(--mono); font-size: 12.5px; color: var(--warm); }
+.sec-btn span { font-size: 11px; color: #94A3B8; }
+.sec-log {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #07090D;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #4ADE80;
+  min-height: 54px;
 }
 
 /* XP TRAY BALLOON TOOLTIP */
@@ -1358,6 +1644,8 @@ body.zoom-xp #win-youtube.maximized .yt06-player {
   background: linear-gradient(180deg, rgba(255, 93, 56, 0.18), rgba(255, 93, 56, 0.08));
 }
 .db-nudge:hover { border-color: rgba(255, 130, 96, 0.8); background: rgba(255, 93, 56, 0.24); }
+.db-lock-chip { border-color: rgba(245, 201, 107, 0.36); color: #FBD987; background: rgba(245, 201, 107, 0.08); }
+.db-lock-chip:hover { border-color: rgba(245, 201, 107, 0.78); background: rgba(245, 201, 107, 0.16); }
 .db-zoom { border-color: rgba(245, 201, 107, 0.48); color: var(--warm); background: rgba(245, 201, 107, 0.08); }
 
 /* ===== ARCHITECTURAL EDITORIAL SPECS STRIP ===== */

@@ -9,6 +9,7 @@
   let arcCat = "all";
   let arcQuery = "";
   let pendingVideoAfterUnlock = null;
+  let pendingSecretAfterUnlock = null;
   let verifyTimer = null;
   let firstUserClickDone = false;
 
@@ -19,6 +20,7 @@
     paint: "🎨 untitled - Paint",
     mine: "💣 Minesweeper",
     limewire: "🍋 LimeWire Pro",
+    secret: "🔓 2005 Vault App",
   };
 
   function isUnlocked() {
@@ -870,11 +872,155 @@
   const gateBackBtn = document.getElementById("gateBackBtn");
   const gateBypassBtn = document.getElementById("gateBypassBtn");
 
+  // ===== 6 LOCKED 2005 SECRET DESKTOP APPS + FLOATING SIDE MEMES =====
+  const secWinTitle = document.getElementById("secWinTitle");
+  const secWinBody = document.getElementById("secWinBody");
+  const SECRET_APPS = {
+    gta: {
+      name: "GTA San Andreas (2005)",
+      gate: 'Unlock "GTA San Andreas" + 5 Secret XP Apps',
+      winTitle: "🎮 GTA: San Andreas (2005) - Cheat Console",
+      desc: "Welcome back to Grove Street, 2005. Tap any iconic cheat code from memory:",
+      items: [
+        { k: "HESOYAM", d: "Health + Armor + $250,000", out: "CHEAT ACTIVATED: +$250,000, Full Health & Armor! CJ is unstoppable." },
+        { k: "AEZAKMI", d: "Never Wanted (0 Stars)", out: "CHEAT ACTIVATED: LSPD lost your trail forever." },
+        { k: "ROCKETMAN", d: "Spawn Jetpack", out: "CHEAT ACTIVATED: Jetpack equipped over Los Santos!" },
+        { k: "RIPAZHA", d: "Flying Cars Mode", out: "CHEAT ACTIVATED: Every sedan in Grove Street now flies." },
+      ],
+    },
+    cs16: {
+      name: "Counter-Strike 1.6 LAN",
+      gate: 'Unlock "CS 1.6 (de_dust2 LAN)" + 5 Secret XP Apps',
+      winTitle: "🎯 Counter-Strike 1.6 - LAN Server Browser",
+      desc: "Connected to 2005 Internet Cafe LAN (Ping: 11ms · de_dust2 24/7 NO AWP):",
+      items: [
+        { k: "de_dust2 (15/16)", d: "24/7 Classic · Rush B", out: "[RADIO] Fire in the hole!! BOOM - Double kill through mid doors!" },
+        { k: "fy_pool_day (12/12)", d: "Pure 2005 Chaos", out: "HEADSHOT! You grabbed the AWP from the pool bottom." },
+        { k: "cs_assault (10/16)", d: "Hostage Rescue", out: "Counter-Terrorists Win! (MVP: xX_Shadow_Xx)" },
+        { k: "surf_ski_2 (18/20)", d: "Surf + Linkin Park FM", out: "Smooth ramp launch! Admin typed 'sv_gravity 200'." },
+      ],
+    },
+    penguin: {
+      name: "Club Penguin (2005)",
+      gate: 'Unlock "Club Penguin (2005)" + 5 Secret XP Apps',
+      winTitle: "🐧 Club Penguin - Town Center (Server: Blizzard)",
+      desc: "Server FULL! Waddle around the Iceberg with your 2005 puffles:",
+      items: [
+        { k: "❄️ Throw Snowball", d: "Aim at the Coffee Shop", out: "SPLAT! 14 penguins are now trying to tip the Iceberg." },
+        { k: "🕺 Dance at Night Club", d: "DJ3K 2005 Mix", out: "Your blue penguin just busted out the classic waddle dance!" },
+        { k: "🏠 Open Igloo Party", d: "Invite everyone on Blizzard", out: "Chat: 'JOIN MY IGLOO ON MAP!! PIZZA PARTY!!'" },
+        { k: "🚫 Speedrun Ban", d: "Say a mildly spicy word", out: "Moderator Bot: You have been banned for 24 hours (classic 2005)." },
+      ],
+    },
+    pinball: {
+      name: "3D Pinball Space Cadet",
+      gate: 'Unlock "3D Pinball Space Cadet" + 5 Secret XP Apps',
+      winTitle: "🚀 3D Pinball for Windows - Space Cadet",
+      desc: "No Wi-Fi needed. Pull the spring plunger and rack up your 2005 high score:",
+      items: [
+        { k: "🚀 Launch Plunger", d: "Full power hyperspace shot", out: "SCORE: +25,000! Entered Wormhole -> Mission: Target Practice!" },
+        { k: "⚡ Left Flipper Combo", d: "Hit 3 glowing bumpers", out: "MULTI-BALL!! SCORE: +142,800 (New Family PC Record!)" },
+        { k: "🛸 Gravity Well", d: "Lock ball in hyperspace", out: "RANK UP: Space Cadet -> Ensign! Classic metallic bumper chime!" },
+        { k: "💥 Tilt Table", d: "Shove the keyboard", out: "TILT!! Wait 3 seconds... mom says it's your sibling's turn." },
+      ],
+    },
+    secret: {
+      name: "Secret_2005_Folder",
+      gate: 'Unlock "Secret_2005_Folder" (DO NOT OPEN)',
+      winTitle: "📁 C:\\Desktop\\Secret_2005_Folder (Definitely Homework)",
+      desc: "Found 4 legendary relics hidden inside the 2005 Family PC:",
+      items: [
+        { k: "📄 winrar_trial.exe", d: "40-day trial (Day 7,412)", out: "Please note that WinRAR is not free software. [Close] clicked for the 9,000th time." },
+        { k: "🖼️ myspace_top8.png", d: "High-stakes 2006 drama", out: "ALERT: You moved Tom out of #1. Your profile song is now MCR." },
+        { k: "📝 cheat_codes.txt", d: "Printed from CheatCC.com", out: "Printed 18 pages on dad's ink printer -> ink cartridge is now 0%." },
+        { k: "🎵 limewire_mix.mp3", d: "Actually Bill Clinton voice", out: "My fellow Americans, I did not have..." },
+      ],
+    },
+    flash: {
+      name: "Miniclip & Flash Games",
+      gate: 'Unlock "Flash Games (2005)" + 95 Viral Videos',
+      winTitle: "🔥 Macromedia Flash Player 8 - 2005 Portal",
+      desc: "Loading Flash 8... (0% -> 99% -> 100%!) Pick a classroom computer classic:",
+      items: [
+        { k: "🏃 Run / Line Rider", d: "Draw an impossible sled track", out: "Line Rider launched! Your stickman survived 4 loops before flying into space." },
+        { k: "🎈 Bloons Tower Defense", d: "Round 24 Camo Rush", out: "Super Monkey deployed! Teacher just walked behind your monitor, Alt+Tab!" },
+        { k: "💥 Interactive Buddy", d: "Peak 2005 Flash physics", out: "Flash Player 8 running at a blistering 24 FPS!" },
+        { k: "⚔️ Xiao Xiao Stickman", d: "Classic Newgrounds 2005", out: "Stickman dojo combo unlocked! 10/10 nostalgia hit." },
+      ],
+    },
+  };
+
+  function openSecretApp(key) {
+    const app = SECRET_APPS[key];
+    if (!app) return;
+    if (!isUnlocked()) {
+      SFX.playError();
+      pendingSecretAfterUnlock = key;
+      openGateModal(app.gate);
+      return;
+    }
+    SFX.playNotify();
+    secWinTitle.innerHTML = `<span class="xpw-ico">🔓</span> ${app.winTitle}`;
+    secWinBody.innerHTML = `
+      <div class="sec-hero">
+        <h3>${app.name}</h3>
+        <p>${app.desc}</p>
+      </div>
+      <div class="sec-grid">
+        ${app.items.map((it, idx) => `<button class="sec-btn" data-sec-idx="${idx}" type="button"><b>${it.k}</b><span>${it.d}</span></button>`).join("")}
+      </div>
+      <div class="sec-log" id="secLog">Ready · Click any 2005 button above!</div>
+    `;
+    secWinBody.querySelectorAll("[data-sec-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        SFX.playClick();
+        const it = app.items[Number(btn.dataset.secIdx)];
+        const logEl = document.getElementById("secLog");
+        if (logEl && it) logEl.textContent = `> ${it.out}`;
+      });
+    });
+    focusWin("secret");
+  }
+
+  document.querySelectorAll("[data-locked-app]").forEach((el) => {
+    el.addEventListener("click", () => openSecretApp(el.dataset.lockedApp));
+  });
+
+  // Floating & Flying 2005 Side Memes interactions!
+  document.querySelectorAll("[data-meme]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const m = el.dataset.meme;
+      if (m === "butterfly") { sendNudge(); return; }
+      if (m === "cd") { SFX.playClick(); focusWin("winamp"); if (!SFX.winampPlaying) { SFX.startWinamp(); syncWinampUI(); } return; }
+      if (m === "clippy") { SFX.playNotify(); showToast("Clippy: Try clicking 🔒 GTA SA, CS 1.6, or Send Nudge!"); return; }
+      if (m === "gta") { openSecretApp("gta"); return; }
+      if (m === "cs16") { openSecretApp("cs16"); return; }
+      if (m === "xperr") { openSecretApp("secret"); return; }
+      if (m === "leeroy") { const v = VIDEOS.find((x) => x.num === 3) || VIDEOS[2]; focusWin("youtube"); loadVideo(v, true); return; }
+      if (m === "nyan") {
+        const v = VIDEOS.find((x) => /nyan/i.test(x.title)) || VIDEOS[15];
+        focusWin("youtube"); loadVideo(v, true); return;
+      }
+      if (m === "keyboard") {
+        const v = VIDEOS.find((x) => /keyboard cat/i.test(x.title)) || VIDEOS[5];
+        focusWin("youtube"); loadVideo(v, true); return;
+      }
+      if (m === "troll") {
+        const v = VIDEOS.find((x) => /trololo/i.test(x.title)) || VIDEOS[14];
+        focusWin("youtube"); loadVideo(v, true); return;
+      }
+    });
+  });
+
   function syncVaultStatus() {
     const u = isUnlocked();
     btnVaultStatus.classList.toggle("unlocked", u);
     vaultStatusTxt.textContent = u ? "100 / 100 UNLOCKED" : "05 UNLOCKED · 95 LOCKED";
     document.getElementById("arcUnlockBtn").textContent = u ? "✓ All 100 Videos Unlocked" : "🔓 Unlock All 100 Videos";
+    document.querySelectorAll(".xp-icon-locked").forEach((el) => el.classList.toggle("is-unlocked", u));
+    document.querySelectorAll(".db-lock-chip").forEach((el) => {
+      el.textContent = el.textContent.replace(u ? "🔒" : "🔓", u ? "🔓" : "🔒");
+    });
   }
 
   function openGateModal(titleTxt) {
@@ -906,6 +1052,13 @@
     renderArchive();
     SFX.playStartup();
     showToast("✓ All 100 classic 2005-2012 videos unlocked!");
+    if (pendingSecretAfterUnlock) {
+      const sk = pendingSecretAfterUnlock;
+      pendingSecretAfterUnlock = null;
+      openSecretApp(sk);
+      document.getElementById("top").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
     if (pendingVideoAfterUnlock) {
       const target = pendingVideoAfterUnlock;
       pendingVideoAfterUnlock = null;
