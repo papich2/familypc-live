@@ -871,7 +871,6 @@
   const gateVerifyFill = document.getElementById("gateVerifyFill");
   const gateVerifyTxt = document.getElementById("gateVerifyTxt");
   const gateBackBtn = document.getElementById("gateBackBtn");
-  const gateBypassBtn = document.getElementById("gateBypassBtn");
 
   // ===== 6 LOCKED 2005 SECRET DESKTOP APPS + FLOATING SIDE MEMES =====
   const secWinTitle = document.getElementById("secWinTitle");
@@ -1160,12 +1159,6 @@
         setTimeout(finishUnlock, 220);
       }
     }, 80);
-  });
-
-  // Anti-report graceful escape hatch (proven on cartridge.live)
-  gateBypassBtn.addEventListener("click", () => {
-    SFX.playClick();
-    finishUnlock();
   });
 
   // Owner quick Shift+U toggle
