@@ -1056,7 +1056,7 @@
       showToast("All 100 classics are already unlocked!");
       return;
     }
-    gateTitle.textContent = titleTxt || "Unlock the Full 2005 Vault";
+    gateTitle.textContent = titleTxt || "Paste the post link";
     gateErr.textContent = "";
     if (sessionStorage.getItem(CFG.stepKey) === "2") {
       gateStep1.classList.add("hidden");
@@ -1065,10 +1065,13 @@
       gateStep1.classList.remove("hidden");
       gateStep2.classList.add("hidden");
     }
+    document.body.classList.add("entry-locked");
     gateModal.classList.remove("hidden");
   }
 
   function closeGateModal() {
+    if (!isUnlocked()) return;
+    document.body.classList.remove("entry-locked");
     gateModal.classList.add("hidden");
   }
 
@@ -1096,8 +1099,9 @@
     }
   }
 
-  document.getElementById("gateCloseBtn").addEventListener("click", closeGateModal);
-  gateModal.addEventListener("click", (e) => { if (e.target === gateModal) closeGateModal(); });
+  const closeBtnEl = document.getElementById("gateCloseBtn");
+  if (closeBtnEl) closeBtnEl.addEventListener("click", closeGateModal);
+  gateModal.addEventListener("click", (e) => { if (e.target === gateModal && isUnlocked()) closeGateModal(); });
   btnVaultStatus.addEventListener("click", () => openGateModal("Unlock the Full 2005 Vault"));
   document.getElementById("arcUnlockBtn").addEventListener("click", () => openGateModal("Unlock the Full 2005 Vault"));
   document.getElementById("xsmUnlockBtn").addEventListener("click", () => {
@@ -1169,8 +1173,8 @@
       xpStartMenu.classList.add("hidden");
     }
     if (e.shiftKey && (e.key === "U" || e.key === "u")) {
-      if (isUnlocked()) { localStorage.removeItem(CFG.passKey); sessionStorage.removeItem(CFG.stepKey); }
-      else setUnlocked();
+      if (isUnlocked()) { localStorage.removeItem(CFG.passKey); sessionStorage.removeItem(CFG.stepKey); openGateModal(); }
+      else { setUnlocked(); closeGateModal(); }
       syncVaultStatus();
       renderYtList();
       renderArchive();
@@ -1185,4 +1189,6 @@
   updateTaskbar();
   loadVideo(VIDEOS[0], false);
   renderArchive();
+  if (isUnlocked()) closeGateModal();
+  else openGateModal();
 })();
